@@ -240,7 +240,10 @@ def main():
         )
 
     tissue_counts = obs_summary["tissue"].value_counts()
-    eligible = tissue_counts[tissue_counts >= args.min_tissue_cells].index.tolist()
+    eligible = tissue_counts[tissue_counts >= args.min_tissue_cells]
+    # Sort ascending by cell count so workers tackle small tissues first,
+    # avoiding all workers simultaneously loading the largest tissues (OOM risk).
+    eligible = eligible.sort_values(ascending=True).index.tolist()
     pending = [t for t in eligible if t not in done_tissues]
 
     logger.info(
