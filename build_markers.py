@@ -55,6 +55,7 @@ def process_tissue(
     min_cells: int,
     max_cells_per_celltype: int,
     top_n: int,
+    tiledb_threads: int,
 ) -> pd.DataFrame:
     """
     Compute marker genes for every qualifying cell type in one tissue.
@@ -63,15 +64,22 @@ def process_tissue(
     import cellxgene_census
     import numpy as np
     import pandas as pd
+    import tiledb
 
     rng = np.random.default_rng(seed=42)
+
+    # Limit TileDB's internal thread pool to avoid exhausting system threads
+    # when many workers run concurrently.
+    soma_context = cellxgene_census.get_default_soma_context(
+        tiledb_config={"sm.num_threads": tiledb_threads, "sm.io_concurrency_level": tiledb_threads}
+    )
 
     try:
         # Escape single quotes in tissue name for the filter string
         tissue_escaped = tissue.replace("'", "\\'")
         tissue_filter = f"{BASE_FILTER} and tissue == '{tissue_escaped}'"
 
-        with cellxgene_census.open_soma(census_version=census_version) as census:
+        with cellxgene_census.open_soma(census_version=census_version, context=soma_context) as census:
             # Pull obs for this tissue (soma_joinid, cell_type, ontology IDs)
             obs = cellxgene_census.get_obs(
                 census,
@@ -216,6 +224,12 @@ def main():
         default=4,
         help="Number of parallel worker processes",
     )
+    parser.add_argument(
+        "--tiledb-threads",
+        type=int,
+        default=2,
+        help="TileDB internal threads per worker (reduce to avoid thread exhaustion on HPC)",
+    )
     args = parser.parse_args()
 
     output = Path(args.output)
@@ -267,6 +281,7 @@ def main():
                 args.min_cells,
                 args.max_cells_per_celltype,
                 args.top_n,
+                args.tiledb_threads,
             ): tissue
             for tissue in pending
         }
