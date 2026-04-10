@@ -64,7 +64,6 @@ def process_tissue(
     import cellxgene_census
     import numpy as np
     import pandas as pd
-    import tiledb
 
     rng = np.random.default_rng(seed=42)
 
