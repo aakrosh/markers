@@ -61,9 +61,12 @@ def process_tissue(
     Compute marker genes for every qualifying cell type in one tissue.
     Designed to run inside a subprocess (ProcessPoolExecutor worker).
     """
+    import warnings
     import cellxgene_census
     import numpy as np
     import pandas as pd
+
+    warnings.filterwarnings("ignore", message="Transforming to str index", category=UserWarning)
 
     rng = np.random.default_rng(seed=42)
 
