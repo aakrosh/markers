@@ -1,0 +1,31 @@
+{
+  "_readme": "Map cell type names (exactly as shown in results) to gene symbols or aliases. Aliases like CD25, CD45 are resolved automatically. This file is loaded at startup — edit and reload the page to update.",
+  "_source": "Table 3-6: literature-curated markers for LGL patient cohort (ADT + RNA). Only positive markers retained; isoforms (CD45RA/RO) and negative gates excluded.",
+
+  "B cell": ["CD19", "CD79A", "MS4A1", "EBF1", "IGHM", "IGHD"],
+  "memory B cell": ["CD19", "CD79A", "MS4A1", "EBF1", "CD27"],
+
+  "plasmacytoid dendritic cell": ["IL3RA", "TCF4", "CLEC4C", "NRP1", "JCHAIN", "DERL3", "LILRA4"],
+  "classical monocyte": ["CD14", "FCER1G"],
+  "non-classical monocyte": ["FCGR3A", "FCER1G", "PECAM1", "MS4A7"],
+  "dendritic cell": ["FCER1A", "HLA-DPA1", "CST3"],
+
+  "naive thymus-derived CD4-positive, alpha-beta T cell": ["CD3D", "CD4", "CD45RA"],
+  "effector CD4-positive, alpha-beta T cell": ["CD3D", "CD4", "CD45RO"],
+  "regulatory T cell": ["CD3D", "CD4", "CD45RO", "FOXP3", "IL2RA", "CTLA4", "IKZF2"],
+  "CD4-positive, alpha-beta cytotoxic T cell": ["CD3D", "CD4", "GNLY", "GZMB"],
+
+  "naive thymus-derived CD8-positive, alpha-beta T cell": ["CD3D", "CD8A", "CD45RA"],
+  "effector CD8-positive, alpha-beta T cell": ["CD3D", "CD8A", "CD45RO"],
+  "effector memory CD8-positive, alpha-beta T cell, terminally differentiated": ["CD3D", "CD8A", "CD45RA", "GNLY", "GZMB"],
+
+  "gamma-delta T cell": ["CD3D", "CD8A", "CD45RA", "GZMB", "TRDV1"],
+  "mature NK T cell": ["CD3D", "CD45RA", "GZMB", "TRDV1"],
+
+  "natural killer cell": ["NCAM1", "GNLY", "GZMB", "KLRD1", "NKG7", "PRF1"],
+  "CD16-negative, CD56-bright natural killer cell, human": ["NCAM1", "XCL1", "XCL2", "GZMK", "IL7R"],
+
+  "hematopoietic stem cell": ["CD34", "KIT"],
+  "erythrocyte": ["HBB", "KLF1"],
+  "megakaryocyte": ["PPBP", "PF4"]
+}

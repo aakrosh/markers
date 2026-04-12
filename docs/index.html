@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cell Type Marker Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Cell Type Marker Explorer</h1>
+    <p>Enter a tissue and your gene markers to find matching cell types.</p>
+  </header>
+
+  <main>
+    <section class="input-panel">
+      <div class="field">
+        <label for="tissue-select">Tissue</label>
+        <select id="tissue-select">
+          <option value="">Loading tissues…</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="gene-input">Gene markers <span class="hint">(one per line)</span></label>
+        <textarea
+          id="gene-input"
+          rows="10"
+          placeholder="e.g.&#10;CD3D&#10;CD20&#10;PTPRC&#10;MS4A1"
+        ></textarea>
+      </div>
+
+      <button id="search-btn" disabled>Search</button>
+    </section>
+
+    <section class="results-panel">
+      <div id="status" class="status hidden"></div>
+      <div id="gene-summary" class="gene-summary hidden"></div>
+      <div id="legend" class="legend hidden">
+        <strong>How to read results</strong>
+        <dl>
+          <dt>Rank</dt>
+          <dd>Position of this gene in the top 25 markers for that cell type (1 = most specific).</dd>
+          <dt>Score</dt>
+          <dd>
+            Cohen's <em>d</em> marker score — the 10th-percentile effect size across all
+            pairwise comparisons of this cell type against every other cell type in the tissue.
+            Higher is more specific:
+            <span class="score-guide">
+              <span class="sg-weak">0–0.5 weak</span>
+              <span class="sg-mod">0.5–1 moderate</span>
+              <span class="sg-strong">1–2 strong</span>
+              <span class="sg-vstrong">&gt;2 very strong</span>
+            </span>
+          </dd>
+          <dt>★</dt>
+          <dd>Hand-picked marker from <code>hand_picked.json</code> — not derived from Census statistics.</dd>
+        </dl>
+      </div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
